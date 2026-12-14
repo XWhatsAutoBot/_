@@ -5,6 +5,10 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>XWhatsAutoBot</title>
 	<style type="text/css">
+		html {
+			scroll-behavior: smooth;
+			overscroll-behavior-y: contain;
+		}
 		body {
 			margin: 0;
 			padding: 24px;
@@ -16,6 +20,17 @@
 			justify-content: center;
 			min-height: 100vh;
 			box-sizing: border-box;
+			-webkit-overflow-scrolling: touch;
+		}
+		@keyframes smoothFadeUp {
+			0% {
+				opacity: 0;
+				transform: translate3d(0, 18px, 0);
+			}
+			100% {
+				opacity: 1;
+				transform: translate3d(0, 0, 0);
+			}
 		}
 		.card {
 			max-width: 480px;
@@ -25,15 +40,81 @@
 			padding: 28px;
 			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 			text-align: center;
+			animation: smoothFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+			will-change: transform, opacity;
+		}
+		.profile-img {
+			width: 112px;
+			height: 112px;
+			object-fit: cover;
+			border-radius: 50%;
+			margin: 0 auto 14px;
+			display: block;
+			border: 3px solid #2563eb;
+			transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+		}
+		.profile-img:hover {
+			transform: scale(1.04);
+			box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+		}
+		.role {
+			margin: 0 0 10px;
+			font-size: 0.98rem;
+			font-weight: 600;
+			color: #2563eb;
+		}
+		.email-box {
+			margin: 0 0 20px;
+			font-size: 0.95rem;
+			color: #374151;
+			background: #f4f6fb;
+			padding: 8px 12px;
+			border-radius: 8px;
+			display: inline-block;
+			transition: background-color 0.25s ease, transform 0.25s ease;
+		}
+		.email-box:hover {
+			background: #e8eefc;
+			transform: translateY(-2px);
+		}
+		.email-box a {
+			color: #111827;
+			text-decoration: none;
+			font-weight: 600;
 		}
 		h1 {
 			margin: 0 0 12px;
 			font-size: 1.4rem;
 		}
 		p {
-			margin: 0 0 20px;
+			margin: 0 0 18px;
 			line-height: 1.6;
 			color: #4b5563;
+		}
+		.actions {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 10px;
+			justify-content: center;
+			align-items: center;
+		}
+		.scroll-btn {
+			background: #e5e7eb;
+			color: #111827;
+			border: none;
+			padding: 10px 16px;
+			border-radius: 8px;
+			font-weight: 600;
+			font-family: inherit;
+			cursor: pointer;
+			transition: background-color 0.25s ease, transform 0.25s ease;
+		}
+		.scroll-btn:hover {
+			background: #d1d5db;
+			transform: translateY(-2px);
+		}
+		.scroll-btn:active {
+			transform: translateY(0);
 		}
 		a.btn {
 			display: inline-block;
@@ -43,21 +124,74 @@
 			padding: 10px 18px;
 			border-radius: 8px;
 			font-weight: 600;
+			transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 		}
 		a.btn:hover {
 			background: #1d4ed8;
+			transform: translateY(-2px);
+			box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+		}
+		a.btn:active {
+			transform: translateY(0);
+		}
+		#bottom-section {
+			scroll-margin-top: 24px;
 		}
 	</style>
 </head>
 <body>
 	<div class="card">
+		<img src="profile.png" alt="وێنەی خاوەنی پڕۆژە" class="profile-img" />
 		<h1>XWhatsAutoBot</h1>
+		<div class="role">خاوەنی پڕۆژەی ئەوتۆمەیشنی واتسئەپ</div>
+		<div id="bottom-section">
+			<div class="email-box">
+				ئیمەیڵ: <a href="mailto:Razhan.shams@gmail.com">Razhan.shams@gmail.com</a>
+			</div>
+		</div>
 		<p>پەڕەکە بۆ وێبسایتی سەرەکی دەگوازرێتەوە...</p>
-		<a class="btn" href="https://xwhatsautobot.netlify.app/" rel="noopener noreferrer">کردنەوەی وێبسایت</a>
+		<div class="actions">
+			<button type="button" class="scroll-btn" id="smoothScrollBtn">سکڕۆڵی نەرم</button>
+			<a class="btn" href="https://xwhatsautobot.netlify.app/" rel="noopener noreferrer">کردنەوەی وێبسایت</a>
+		</div>
 	</div>
 
 	<script>
-		window.location.replace("https://xwhatsautobot.netlify.app/");
+		(function () {
+			const btn = document.getElementById("smoothScrollBtn");
+			const target = document.getElementById("bottom-section");
+			if (!btn || !target) return;
+
+			btn.addEventListener("click", function () {
+				const startY = window.scrollY || window.pageYOffset;
+				const targetRect = target.getBoundingClientRect();
+				const endY = startY + targetRect.top - 20;
+				const distance = endY - startY;
+				const duration = 650;
+				let startTime = null;
+
+				function easeInOutCubic(t) {
+					return t < 0.5
+						? 4 * t * t * t
+						: 1 - Math.pow(-2 * t + 2, 3) / 2;
+				}
+
+				function step(currentTime) {
+					if (!startTime) startTime = currentTime;
+					const elapsed = currentTime - startTime;
+					const progress = Math.min(elapsed / duration, 1);
+					const eased = easeInOutCubic(progress);
+
+					window.scrollTo(0, startY + distance * eased);
+
+					if (elapsed < duration) {
+						requestAnimationFrame(step);
+					}
+				}
+
+				requestAnimationFrame(step);
+			});
+		})();
 	</script>
 </body>
 </html>
