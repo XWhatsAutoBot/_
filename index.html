@@ -3,200 +3,281 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>XWhatsAutoBot</title>
-	<style type="text/css">
+	<title>XWhatsAutoBot | ئەوتۆمەیشنی واتسئەپ</title>
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
 		html {
-			overscroll-behavior-y: contain;
+			scroll-behavior: smooth;
 		}
 		body {
-			margin: 0;
-			padding: 24px;
 			font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-			background: #f4f6fb;
-			color: #111827;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			min-height: 100vh;
-			box-sizing: border-box;
-			-webkit-overflow-scrolling: touch;
+			background-color: #0b1120;
+			color: #f8fafc;
+			line-height: 1.65;
+			overflow-x: hidden;
 		}
-		@keyframes smoothFadeUp {
-			0% {
-				opacity: 0;
-				transform: translate3d(0, 14px, 0);
-			}
-			100% {
-				opacity: 1;
-				transform: translate3d(0, 0, 0);
-			}
+		.container {
+			max-width: 920px;
+			margin: 0 auto;
+			padding: 0 20px;
 		}
-		.card {
-			max-width: 480px;
-			width: 100%;
-			background: #ffffff;
-			border-radius: 12px;
-			padding: 28px;
-			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-			text-align: center;
-			animation: smoothFadeUp 0.5s ease-out both;
+		header {
+			background-color: #0f172a;
+			border-bottom: 1px solid #1e293b;
+			padding: 16px 0;
+			position: sticky;
+			top: 0;
+			z-index: 50;
 		}
-		.profile-img {
-			width: 112px;
-			height: 112px;
-			object-fit: cover;
-			border-radius: 50%;
-			margin: 0 auto 14px;
-			display: block;
-			border: 3px solid #2563eb;
-			transition: transform 0.25s ease;
-		}
-		.profile-img:hover {
-			transform: scale(1.03);
-		}
-		.role {
-			margin: 0 0 10px;
-			font-size: 0.98rem;
-			font-weight: 600;
-			color: #2563eb;
-		}
-		.email-box {
-			margin: 0 0 16px;
-			font-size: 0.95rem;
-			color: #374151;
-			background: #f4f6fb;
-			padding: 8px 12px;
-			border-radius: 8px;
-			display: inline-block;
-		}
-		.email-box a {
-			color: #111827;
-			text-decoration: none;
-			font-weight: 600;
-		}
-		.pricing-box {
-			background: #f8fafc;
-			border: 1px solid #e5e7eb;
-			border-radius: 10px;
-			padding: 14px;
-			margin: 0 0 18px;
-			text-align: right;
-		}
-		.pricing-title {
-			font-size: 0.95rem;
-			font-weight: 700;
-			color: #111827;
-			margin: 0 0 10px;
-			text-align: center;
-		}
-		.price-row {
+		.nav-wrap {
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
-			padding: 7px 10px;
-			border-radius: 7px;
-			background: #ffffff;
+			gap: 12px;
+			flex-wrap: wrap;
+		}
+		.brand {
+			font-size: 1.25rem;
+			font-weight: 800;
+			color: #22c55e;
+		}
+		.nav-menu {
+			display: flex;
+			gap: 16px;
+		}
+		.nav-menu a {
+			color: #cbd5e1;
+			text-decoration: none;
+			font-size: 0.92rem;
+			font-weight: 600;
+		}
+		.nav-menu a:hover {
+			color: #22c55e;
+		}
+		.hero {
+			padding: 56px 0 40px;
+			text-align: center;
+		}
+		.hero h1 {
+			font-size: 2rem;
+			font-weight: 800;
+			margin-bottom: 12px;
+			color: #ffffff;
+		}
+		.hero p {
+			max-width: 580px;
+			margin: 0 auto 24px;
+			color: #94a3b8;
+			font-size: 1.02rem;
+		}
+		.btn-jump {
+			display: inline-block;
+			background-color: #22c55e;
+			color: #052e16;
+			padding: 11px 22px;
+			border-radius: 10px;
+			text-decoration: none;
+			font-weight: 700;
+		}
+		.btn-jump:hover {
+			background-color: #16a34a;
+		}
+		.section {
+			padding: 40px 0;
+		}
+		.section-title {
+			text-align: center;
+			font-size: 1.55rem;
+			font-weight: 800;
 			margin-bottom: 8px;
+		}
+		.section-sub {
+			text-align: center;
+			color: #94a3b8;
+			margin-bottom: 28px;
 			font-size: 0.95rem;
 		}
-		.price-row:last-child {
-			margin-bottom: 0;
+		.grid-3 {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+			gap: 16px;
 		}
-		.price-label {
-			color: #374151;
-			font-weight: 600;
+		.box {
+			background-color: #111827;
+			border: 1px solid #1e293b;
+			border-radius: 14px;
+			padding: 20px;
 		}
-		.price-value {
-			color: #2563eb;
+		.box h3 {
+			color: #22c55e;
+			font-size: 1.08rem;
+			margin-bottom: 8px;
+		}
+		.box p {
+			color: #9ca3af;
+			font-size: 0.92rem;
+		}
+		.grid-2 {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 18px;
+			max-width: 660px;
+			margin: 0 auto;
+		}
+		.price-box {
+			background-color: #111827;
+			border: 1px solid #1e293b;
+			border-radius: 14px;
+			padding: 24px;
+			text-align: center;
+		}
+		.price-box.active {
+			border-color: #22c55e;
+		}
+		.price-title {
+			font-size: 1.1rem;
 			font-weight: 700;
+			margin-bottom: 10px;
+		}
+		.price-num {
+			font-size: 2rem;
+			font-weight: 800;
+			color: #22c55e;
 			direction: ltr;
+			margin-bottom: 6px;
 		}
-		h1 {
-			margin: 0 0 12px;
-			font-size: 1.4rem;
+		.price-note {
+			color: #94a3b8;
+			font-size: 0.88rem;
 		}
-		p {
-			margin: 0 0 18px;
-			line-height: 1.6;
-			color: #4b5563;
+		.owner-box {
+			max-width: 520px;
+			margin: 0 auto;
+			background-color: #111827;
+			border: 1px solid #1e293b;
+			border-radius: 16px;
+			padding: 28px 22px;
+			text-align: center;
 		}
-		.actions {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 10px;
-			justify-content: center;
-			align-items: center;
+		.owner-photo {
+			width: 112px;
+			height: 112px;
+			border-radius: 50%;
+			object-fit: cover;
+			border: 3px solid #22c55e;
+			display: block;
+			margin: 0 auto 14px;
 		}
-		.scroll-btn {
-			background: #e5e7eb;
-			color: #111827;
-			border: none;
-			padding: 10px 16px;
-			border-radius: 8px;
-			font-weight: 600;
-			font-family: inherit;
-			cursor: pointer;
-			transition: background-color 0.2s ease;
-		}
-		.scroll-btn:hover {
-			background: #d1d5db;
-		}
-		a.btn {
-			display: inline-block;
-			background: #2563eb;
+		.owner-role {
+			font-size: 1.1rem;
+			font-weight: 700;
 			color: #ffffff;
-			text-decoration: none;
-			padding: 10px 18px;
+			margin-bottom: 8px;
+		}
+		.owner-email {
+			display: inline-block;
+			background-color: #1e293b;
+			color: #e2e8f0;
+			padding: 8px 14px;
 			border-radius: 8px;
-			font-weight: 600;
-			transition: background-color 0.2s ease;
+			font-size: 0.94rem;
+			direction: ltr;
+			user-select: all;
 		}
-		a.btn:hover {
-			background: #1d4ed8;
-		}
-		#bottom-section {
-			scroll-margin-top: 24px;
+		footer {
+			text-align: center;
+			padding: 24px 0;
+			border-top: 1px solid #1e293b;
+			color: #64748b;
+			font-size: 0.88rem;
+			margin-top: 28px;
 		}
 	</style>
 </head>
 <body>
-	<div class="card">
-		<img src="profile.png" alt="وێنەی خاوەنی پڕۆژە" class="profile-img" />
-		<h1>XWhatsAutoBot</h1>
-		<div class="role">خاوەنی پڕۆژەی ئەوتۆمەیشنی واتسئەپ</div>
-		<div id="bottom-section">
-			<div class="email-box">
-				ئیمەیڵ: <a href="mailto:Razhan.shams@gmail.com">Razhan.shams@gmail.com</a>
-			</div>
-		</div>
-		<div class="pricing-box">
-			<div class="pricing-title">نرخەکانی بەشداریکردن</div>
-			<div class="price-row">
-				<span class="price-label">مانگانە</span>
-				<span class="price-value">$14.99</span>
-			</div>
-			<div class="price-row">
-				<span class="price-label">ساڵانە</span>
-				<span class="price-value">$14999</span>
-			</div>
-		</div>
-		<p>پەڕەکە بۆ وێبسایتی سەرەکی دەگوازرێتەوە...</p>
-		<div class="actions">
-			<button type="button" class="scroll-btn" id="smoothScrollBtn">سکڕۆڵی نەرم</button>
-			<a class="btn" href="https://xwhatsautobot.netlify.app/" rel="noopener noreferrer">کردنەوەی وێبسایت</a>
-		</div>
-	</div>
 
-	<script>
-		(function () {
-			const btn = document.getElementById("smoothScrollBtn");
-			const target = document.getElementById("bottom-section");
-			if (!btn || !target) return;
+	<header>
+		<div class="container nav-wrap">
+			<div class="brand">XWhatsAutoBot</div>
+			<nav class="nav-menu">
+				<a href="#services">خزمەتگوزارییەکان</a>
+				<a href="#prices">نرخەکان</a>
+				<a href="#owner">خاوەنی پڕۆژە</a>
+			</nav>
+		</div>
+	</header>
 
-			btn.addEventListener("click", function () {
-				target.scrollIntoView({ behavior: "smooth", block: "nearest" });
-			});
-		})();
-	</script>
+	<main>
+		<section class="hero">
+			<div class="container">
+				<h1>سیستەمی ئەوتۆمەیشنی واتسئەپ</h1>
+				<p>وەڵامدانەوەی خێرای کڕیاران، ناردنی مێنوو، و ڕێکخستنی داواکارییەکان بە شێوەیەکی ئۆتۆماتیکی و بەردەوام.</p>
+				<a href="#prices" class="btn-jump">بینینی نرخەکان</a>
+			</div>
+		</section>
+
+		<section id="services" class="section">
+			<div class="container">
+				<h2 class="section-title">خزمەتگوزارییەکان</h2>
+				<p class="section-sub">ئامرازەکانی بەڕێوەبردنی نامە و داواکاری لە واتسئەپ</p>
+				<div class="grid-3">
+					<div class="box">
+						<h3>وەڵامی خۆکار</h3>
+						<p>وەڵامدانەوەی کڕیاران بە شێوەی خۆکار و ڕێکوپێک لە هەموو کاتێکدا.</p>
+					</div>
+					<div class="box">
+						<h3>ناردنی زانیاری و مێنوو</h3>
+						<p>پیشاندانی خزمەتگوزاری، لیست، و زانیارییەکان بە ئاسانی بۆ کڕیار.</p>
+					</div>
+					<div class="box">
+						<h3>ڕێکخستنی داواکاری</h3>
+						<p>وەرگرتن و ڕێکخستنی داواکارییەکان بە شێوەیەکی ڕوون و بێ سەرلێشێوان.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="prices" class="section">
+			<div class="container">
+				<h2 class="section-title">نرخەکان</h2>
+				<p class="section-sub">نرخی بەشداریکردنی مانگانە و ساڵانە</p>
+				<div class="grid-2">
+					<div class="price-box">
+						<div class="price-title">مانگانە</div>
+						<div class="price-num">$14.99</div>
+						<div class="price-note">بۆ هەر مانگێک</div>
+					</div>
+					<div class="price-box active">
+						<div class="price-title">ساڵانە</div>
+						<div class="price-num">$14,999</div>
+						<div class="price-note">بۆ ساڵێک</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="owner" class="section">
+			<div class="container">
+				<h2 class="section-title">خاوەنی پڕۆژە</h2>
+				<p class="section-sub">زانیاری خاوەنی پڕۆژەکە</p>
+				<div class="owner-box">
+					<img src="profile.png" alt="وێنەی خاوەنی پڕۆژە" class="owner-photo" />
+					<div class="owner-role">خاوەنی پڕۆژەی ئەوتۆمەیشنی واتسئەپ</div>
+					<div class="owner-email">Razhan.shams@gmail.com</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="container">
+			XWhatsAutoBot
+		</div>
+	</footer>
+
 </body>
 </html>
