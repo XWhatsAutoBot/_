@@ -10,9 +10,6 @@
 			margin: 0;
 			padding: 0;
 		}
-		html {
-			scroll-behavior: smooth;
-		}
 		body {
 			font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 			background-color: #0b1120;
@@ -29,77 +26,54 @@
 			background-color: #0f172a;
 			border-bottom: 1px solid #1e293b;
 			padding: 16px 0;
-			position: sticky;
-			top: 0;
-			z-index: 50;
-		}
-		.nav-wrap {
-			display: flex;
-			justify-content: space-between;
-			align-items: center;
-			gap: 12px;
-			flex-wrap: wrap;
 		}
 		.brand {
 			font-size: 1.25rem;
 			font-weight: 800;
 			color: #22c55e;
 		}
-		.nav-menu {
-			display: flex;
-			gap: 16px;
-		}
-		.nav-menu a {
-			color: #cbd5e1;
-			text-decoration: none;
-			font-size: 0.92rem;
-			font-weight: 600;
-		}
-		.nav-menu a:hover {
-			color: #22c55e;
-		}
 		.hero {
-			padding: 56px 0 40px;
+			padding: 52px 0 36px;
 			text-align: center;
 		}
 		.hero h1 {
-			font-size: 2rem;
+			font-size: 1.95rem;
 			font-weight: 800;
 			margin-bottom: 12px;
 			color: #ffffff;
 		}
 		.hero p {
 			max-width: 580px;
-			margin: 0 auto 24px;
+			margin: 0 auto 22px;
 			color: #94a3b8;
 			font-size: 1.02rem;
 		}
-		.btn-jump {
+		.btn-action {
 			display: inline-block;
 			background-color: #22c55e;
 			color: #052e16;
+			border: none;
 			padding: 11px 22px;
 			border-radius: 10px;
-			text-decoration: none;
 			font-weight: 700;
-		}
-		.btn-jump:hover {
-			background-color: #16a34a;
+			font-size: 0.96rem;
+			font-family: inherit;
+			cursor: pointer;
 		}
 		.section {
-			padding: 40px 0;
+			padding: 36px 0;
 		}
 		.section-title {
 			text-align: center;
-			font-size: 1.55rem;
+			font-size: 1.5rem;
 			font-weight: 800;
 			margin-bottom: 8px;
 		}
 		.section-sub {
 			text-align: center;
 			color: #94a3b8;
-			margin-bottom: 28px;
-			font-size: 0.95rem;
+			margin-bottom: 24px;
+			font-size: 0.94rem;
 		}
 		.grid-3 {
 			display: grid;
@@ -114,7 +88,7 @@
 		}
 		.box h3 {
 			color: #22c55e;
-			font-size: 1.08rem;
+			font-size: 1.06rem;
 			margin-bottom: 8px;
 		}
 		.box p {
@@ -194,20 +168,15 @@
 			border-top: 1px solid #1e293b;
 			color: #64748b;
 			font-size: 0.88rem;
-			margin-top: 28px;
+			margin-top: 24px;
 		}
 	</style>
 </head>
 <body>
 
 	<header>
-		<div class="container nav-wrap">
+		<div class="container">
 			<div class="brand">XWhatsAutoBot</div>
-			<nav class="nav-menu">
-				<a href="#services">خزمەتگوزارییەکان</a>
-				<a href="#prices">نرخەکان</a>
-				<a href="#owner">خاوەنی پڕۆژە</a>
-			</nav>
 		</div>
 	</header>
 
@@ -216,11 +185,11 @@
 			<div class="container">
 				<h1>سیستەمی ئەوتۆمەیشنی واتسئەپ</h1>
 				<p>وەڵامدانەوەی خێرای کڕیاران، ناردنی مێنوو، و ڕێکخستنی داواکارییەکان بە شێوەیەکی ئۆتۆماتیکی و بەردەوام.</p>
-				<a href="#prices" class="btn-jump">بینینی نرخەکان</a>
+				<button type="button" class="btn-action" id="goPricing">بینینی نرخەکان</button>
 			</div>
 		</section>
 
-		<section id="services" class="section">
+		<section class="section">
 			<div class="container">
 				<h2 class="section-title">خزمەتگوزارییەکان</h2>
 				<p class="section-sub">ئامرازەکانی بەڕێوەبردنی نامە و داواکاری لە واتسئەپ</p>
@@ -278,6 +247,36 @@
 			XWhatsAutoBot
 		</div>
 	</footer>
+
+	<script>
+		(function () {
+			var btn = document.getElementById("goPricing");
+			var target = document.getElementById("prices");
+			if (!btn || !target) return;
+
+			btn.addEventListener("click", function () {
+				var startY = window.pageYOffset || document.documentElement.scrollTop || 0;
+				var targetTop = target.getBoundingClientRect().top + startY - 16;
+				var distance = targetTop - startY;
+				var duration = 500;
+				var startTime = null;
+
+				function step(time) {
+					if (!startTime) startTime = time;
+					var progress = Math.min((time - startTime) / duration, 1);
+					var ease = progress < 0.5
+						? 2 * progress * progress
+						: 1 - Math.pow(-2 * progress + 2, 2) / 2;
+					window.scrollTo(0, startY + distance * ease);
+					if (progress < 1) {
+						requestAnimationFrame(step);
+					}
+				}
+
+				requestAnimationFrame(step);
+			});
+		})();
+	</script>
 
 </body>
 </html>
