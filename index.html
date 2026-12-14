@@ -1,456 +1,399 @@
-<!DOCTYPE html>
-<html lang="ku" dir="rtl">
-<head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>XWhatsAutoBot | ئەوتۆمەیشنی واتسئەپ</title>
-	<style>
-		* {
-			box-sizing: border-box;
-			margin: 0;
-			padding: 0;
-		}
-		body {
-			font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-			background-color: #070d16;
-			color: #f1f5f9;
-			line-height: 1.65;
-			overflow-x: hidden;
-		}
-		.container {
-			max-width: 1020px;
-			margin: 0 auto;
-			padding: 0 18px;
-		}
-		header {
-			background-color: #0c1422;
-			border-bottom: 1px solid #1b283d;
-			padding: 15px 0;
-		}
-		.brand {
-			font-size: 1.3rem;
-			font-weight: 800;
-			color: #22c55e;
-		}
-		.hero {
-			padding: 52px 0 36px;
-			text-align: center;
-		}
-		.pill {
-			display: inline-block;
-			background-color: rgba(34, 197, 94, 0.14);
-			color: #4ade80;
-			border: 1px solid rgba(34, 197, 94, 0.3);
-			padding: 6px 14px;
-			border-radius: 999px;
-			font-size: 0.88rem;
-			font-weight: 600;
-			margin-bottom: 14px;
-		}
-		.hero h1 {
-			font-size: 2rem;
-			font-weight: 800;
-			color: #ffffff;
-			margin-bottom: 12px;
-		}
-		.hero p {
-			max-width: 660px;
-			margin: 0 auto 22px;
-			color: #94a3b8;
-			font-size: 1rem;
-		}
-		.btn {
-			display: inline-block;
-			background-color: #22c55e;
-			color: #052e16;
-			border: none;
-			padding: 11px 22px;
-			border-radius: 10px;
-			font-weight: 700;
-			font-size: 0.95rem;
-			font-family: inherit;
-			cursor: pointer;
-		}
-		.section {
-			padding: 36px 0;
-		}
-		.section-title {
-			text-align: center;
-			font-size: 1.5rem;
-			font-weight: 800;
-			color: #ffffff;
-			margin-bottom: 8px;
-		}
-		.section-sub {
-			text-align: center;
-			color: #94a3b8;
-			font-size: 0.94rem;
-			margin-bottom: 24px;
-		}
-		.grid-3 {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-			gap: 16px;
-		}
-		.card {
-			background-color: #0f1829;
-			border: 1px solid #1e2d45;
-			border-radius: 14px;
-			padding: 20px;
-		}
-		.card h3 {
-			color: #22c55e;
-			font-size: 1.06rem;
-			margin-bottom: 8px;
-		}
-		.card p {
-			color: #cbd5e1;
-			font-size: 0.92rem;
-		}
-		.pricing-grid {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-			gap: 18px;
-		}
-		.plan {
-			background-color: #0f1829;
-			border: 1px solid #1e2d45;
-			border-radius: 16px;
-			padding: 24px 20px;
-			text-align: center;
-		}
-		.plan.featured {
-			border: 2px solid #22c55e;
-		}
-		.plan-tag {
-			font-size: 0.82rem;
-			color: #4ade80;
-			font-weight: 700;
-			margin-bottom: 6px;
-		}
-		.plan-name {
-			font-size: 1.15rem;
-			font-weight: 800;
-			color: #ffffff;
-			margin-bottom: 8px;
-		}
-		.plan-price {
-			font-size: 1.95rem;
-			font-weight: 800;
-			color: #22c55e;
-			direction: ltr;
-			margin-bottom: 6px;
-		}
-		.plan-period {
-			color: #94a3b8;
-			font-size: 0.88rem;
-			margin-bottom: 16px;
-		}
-		.plan-list {
-			list-style: none;
-			text-align: right;
-			color: #cbd5e1;
-			font-size: 0.9rem;
-		}
-		.plan-list li {
-			padding: 6px 0;
-			border-bottom: 1px solid #1b283d;
-		}
-		.plan-list li:last-child {
-			border-bottom: none;
-		}
-		.owner-box {
-			max-width: 540px;
-			margin: 0 auto;
-			background-color: #0f1829;
-			border: 1px solid #1e2d45;
-			border-radius: 16px;
-			padding: 26px 20px;
-			text-align: center;
-		}
-		.owner-img {
-			width: 112px;
-			height: 112px;
-			border-radius: 50%;
-			object-fit: cover;
-			border: 3px solid #22c55e;
-			display: block;
-			margin: 0 auto 14px;
-		}
-		.owner-role {
-			font-size: 1.1rem;
-			font-weight: 700;
-			color: #ffffff;
-			margin-bottom: 8px;
-		}
-		.owner-email {
-			display: inline-block;
-			background-color: #18253b;
-			color: #f8fafc;
-			padding: 8px 14px;
-			border-radius: 8px;
-			font-size: 0.94rem;
-			direction: ltr;
-			user-select: all;
-		}
-		.contact-box {
-			max-width: 560px;
-			margin: 0 auto;
-			background-color: #0f1829;
-			border: 1px solid #1e2d45;
-			border-radius: 16px;
-			padding: 24px 20px;
-		}
-		.field {
-			margin-bottom: 14px;
-		}
-		.field label {
-			display: block;
-			margin-bottom: 6px;
-			font-size: 0.9rem;
-			font-weight: 600;
-			color: #e2e8f0;
-		}
-		.field input,
-		.field textarea {
-			width: 100%;
-			background-color: #070d16;
-			border: 1px solid #253652;
-			border-radius: 10px;
-			padding: 10px 12px;
-			color: #ffffff;
-			font-family: inherit;
-			font-size: 0.94rem;
-		}
-		.status-msg {
-			margin-top: 12px;
-			font-size: 0.9rem;
-			color: #4ade80;
-			min-height: 22px;
-		}
-		footer {
-			text-align: center;
-			padding: 24px 0;
-			border-top: 1px solid #1b283d;
-			color: #64748b;
-			font-size: 0.88rem;
-			margin-top: 24px;
-		}
-	</style>
-</head>
-<body>
+=== Pluck Debug Dump ===
 
-	<header>
-		<div class="container">
-			<div class="brand">XWhatsAutoBot</div>
-		</div>
-	</header>
+--- HTML ---
+<div class="flex items-center gap-3" style=""><img alt="XWhatsAutoBot Logo" class="w-12 h-12 rounded-xl object-cover shadow-[0_0_15px_rgba(37,211,102,0.3)]" src="https://www.image2url.com/r2/default/images/1776602338762-e03c8fc8-aca1-4df3-9c6b-e43d3a122829.png"><span class="text-2xl font-bold tracking-tighter gold-gradient">XWhatsAutoBot</span></div>
 
-	<main>
-		<section class="hero">
-			<div class="container">
-				<div class="pill">خێراترین بۆتی زیرەکی واتسئەپ - ٣٠٠ نامە/خولەک</div>
-				<h1>تەنها بۆتێک نییە، بەڵکو کارمەندێکی زیرەکە کارەکانت بەڕێوە دەبات</h1>
-				<p>پشت ببەستە بە نەوەی سێیەمی سیستەمەکانی یاریدەدەری زیرەک بۆ بەڕێوەبردنی فرۆشتن، داواکارییەکان، و پسووڵەکان لە ڕێگەی واتسئەپەوە بە ئەوتۆمەیشنی تەواو.</p>
-				<button type="button" class="btn" id="scrollPlansBtn">بینینی باقەکان</button>
-			</div>
-		</section>
+--- Computed Styles Tree ---
 
-		<section class="section">
-			<div class="container">
-				<h2 class="section-title">هێزی داهاتوو لەناو دەستەکانتدایە</h2>
-				<p class="section-sub">سیستەمەکەمان زیرەکی دەستکردی پێشکەوتوو و ژێرخانی بەهێز کۆدەکاتەوە</p>
-				<div class="grid-3">
-					<div class="card">
-						<h3>ئەدای ناوازە</h3>
-						<p>بنیاتی ناهاوکات بە بەکارهێنانی Node.js بۆ چارەسەرکردنی ٣٠٠ نامە لە خولەکێکدا.</p>
-					</div>
-					<div class="card">
-						<h3>زیرەکی دەستکردی نەوەی داهاتوو</h3>
-						<p>تێکەڵکردنی ChatGPT 4 بۆ وەڵامە ئاڵۆزەکان و ئەزموونی گفتوگۆی مرۆیی ١٠٠٪.</p>
-					</div>
-					<div class="card">
-						<h3>Whisper AI (دەنگ بۆ دەق)</h3>
-						<p>گۆڕینی نامە دەنگییەکان بۆ دەق و چارەسەرکردنیان وەک داواکاری فرۆشتنی دەستبەجێ.</p>
-					</div>
-					<div class="card">
-						<h3>پسووڵەی PDFی پرۆفیشناڵ</h3>
-						<p>دەرکردنی پسووڵەی فەرمی بە هەموو زمانەکان و بە ناوی فرۆشگاکەت دەستبەجێ دوای کڕین.</p>
-					</div>
-					<div class="card">
-						<h3>پارەدانی دیجیتاڵی</h3>
-						<p>پشتگیری دراوە دیجیتاڵییەکان لەگەڵ تایبەتمەندی Throttling بۆ ڕێگری لە دووبارەبوونەوەی بەستەرەکان.</p>
-					</div>
-					<div class="card">
-						<h3>بڵاوبوونەوەی جیهانی</h3>
-						<p>پشتگیری تەواو بۆ زمانەکانی عەرەبی، ئینگلیزی، ئەڵمانی، و فەڕەنسی لەگەڵ ڕووکاری RTL/LTR.</p>
-					</div>
-				</div>
-			</div>
-		</section>
+div.flex.items-center.gap-3  (0, 0, 225×48)
+  display: flex
+  position: static
+  flexDirection: row
+  alignItems: center
+  textAlign: start
+  verticalAlign: baseline
+  width: 225.016px
+  height: 47.9984px
+  borderColor: rgb(229, 231, 235)
+  backgroundColor: rgba(0, 0, 0, 0)
+  color: rgb(255, 255, 255)
+  fontSize: 16px
+  fontFamily: "IBM Plex Sans Arabic", sans-serif
+  fontWeight: 400
+  lineHeight: 24px
+  opacity: 1
+  overflow: visible
+  boxSizing: border-box
+  gap: 12px
+  placeItems: center normal
+  borderStyle: solid
+  borderTopColor: rgb(229, 231, 235)
+  borderRightColor: rgb(229, 231, 235)
+  borderBottomColor: rgb(229, 231, 235)
+  borderLeftColor: rgb(229, 231, 235)
 
-		<section class="section">
-			<div class="container">
-				<h2 class="section-title">ئەوتۆمەیشنی فرۆشتن بە زیرەکی باڵا</h2>
-				<p class="section-sub">دەرهێنانی زانیاری و بەستنەوەی ڕاستەوخۆ بە خشتەکانی داتا</p>
-				<div class="grid-3">
-					<div class="card">
-						<h3>دەرهێنانی زیرەکی داتا</h3>
-						<p>سیستەمەکە ناوەڕۆکی نامەکە تێدەگات و ناو، ناونیشان، و بەرهەم بە شێوەی خۆکار دەردەهێنێت و دەیبەستێتەوە بە Google Sheets.</p>
-					</div>
-					<div class="card">
-						<h3>پسووڵەی PDFی پرۆفیشناڵ</h3>
-						<p>دەرکردنی دەستبەجێی پسووڵە بە لۆگۆی فرۆشگاکەت و زانیاری کڕیار، ئامادە بۆ چاپکردن یان ئەرشیفکردن.</p>
-					</div>
-					<div class="card">
-						<h3>ڕێکخستنی داواکاری و ڕاپۆرت</h3>
-						<p>ناردنی مێنوو، ئاگادارکردنەوەی دەستبەجێ، و هەناردەکردنی داواکارییەکان بۆ Excel.</p>
-					</div>
-				</div>
-			</div>
-		</section>
+  img.w-12.h-12.rounded-xl.object-cover.shadow-[0_0_15px_rgba(37,211,102,0.3)]  (177, 0, 48×48)
+    display: block
+    position: static
+    flexDirection: row
+    textAlign: start
+    verticalAlign: middle
+    width: 47.9984px
+    height: 47.9984px
+    maxWidth: 100%
+    borderColor: rgb(229, 231, 235)
+    borderRadius: 12px
+    backgroundColor: rgba(0, 0, 0, 0)
+    color: rgb(255, 255, 255)
+    fontSize: 16px
+    fontFamily: "IBM Plex Sans Arabic", sans-serif
+    fontWeight: 400
+    lineHeight: 24px
+    opacity: 1
+    overflow: clip
+    boxSizing: border-box
+    boxShadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(37, 211, 102, 0.3) 0px 0px 15px 0px
+    borderStyle: solid
+    borderTopColor: rgb(229, 231, 235)
+    borderRightColor: rgb(229, 231, 235)
+    borderBottomColor: rgb(229, 231, 235)
+    borderLeftColor: rgb(229, 231, 235)
 
-		<section id="plansSection" class="section">
-			<div class="container">
-				<h2 class="section-title">باقەکانی SAAS بۆ گەشەکردنت</h2>
-				<p class="section-sub">تاقیکردنەوە تەنها بۆ ماوەی ٧ ڕۆژ (سنووردار)</p>
-				<div class="pricing-grid">
-					<div class="plan">
-						<div class="plan-tag">تاقیکردنەوە - سنووردار</div>
-						<div class="plan-name">باقی تاقیکاری</div>
-						<div class="plan-price">بێبەرامبەر</div>
-						<div class="plan-period">٧ ڕۆژ تەنها</div>
-						<ul class="plan-list">
-							<li>وەڵامی نامەی بێسنوور</li>
-							<li>یەکخستنی تەواو لەگەڵ زیرەکی دەستکرد</li>
-							<li>وەڵامی خۆکاری زیرەک</li>
-							<li>هەناردەکردنی داواکاری بۆ Excel</li>
-							<li>ئاگادارکردنەوەی دەستبەجێی داواکاری</li>
-							<li>بەستەری هەڵسەنگاندنی نەخشەی گووگڵ</li>
-							<li>ڕێکخستنی فرۆشگا / ڕێستۆرانت</li>
-							<li>ڕاپۆرت (٢٤ کاتژمێر / ٣٠ ڕۆژ)</li>
-							<li>ئامار و نامەی بەکۆمەڵ</li>
-							<li>بەبێ پاڵپشتی تەکنیکی</li>
-						</ul>
-					</div>
+  span.text-2xl.font-bold.tracking-tighter.gold-gradient  (0, 8, 165×32)
+    display: block
+    position: static
+    flexDirection: row
+    textAlign: start
+    verticalAlign: baseline
+    width: 165.02px
+    height: 32.0016px
+    borderColor: rgb(229, 231, 235)
+    backgroundColor: rgba(0, 0, 0, 0)
+    color: rgb(255, 255, 255)
+    fontSize: 24px
+    fontFamily: "IBM Plex Sans Arabic", sans-serif
+    fontWeight: 700
+    lineHeight: 32px
+    letterSpacing: -1.2px
+    opacity: 1
+    overflow: visible
+    boxSizing: border-box
+    backgroundImage: linear-gradient(135deg, rgb(37, 211, 102) 0%, rgb(7, 94, 84) 100%)
+    borderStyle: solid
+    borderTopColor: rgb(229, 231, 235)
+    borderRightColor: rgb(229, 231, 235)
+    borderBottomColor: rgb(229, 231, 235)
+    borderLeftColor: rgb(229, 231, 235)
+    [text] "XWhatsAutoBot"
+=== Pluck Debug Dump ===
 
-					<div class="plan">
-						<div class="plan-tag">پلانی مانگانە</div>
-						<div class="plan-name">باقی مانگانە</div>
-						<div class="plan-price">$14.99</div>
-						<div class="plan-period">مانگانە</div>
-						<ul class="plan-list">
-							<li>وەڵامی نامەی بێسنوور</li>
-							<li>یەکخستنی تەواو لەگەڵ زیرەکی دەستکرد</li>
-							<li>وەڵامی خۆکاری زیرەک</li>
-							<li>هەناردەکردنی داواکاری بۆ Excel</li>
-							<li>ئاگادارکردنەوەی دەستبەجێی داواکاری</li>
-							<li>بەستەری هەڵسەنگاندنی نەخشەی گووگڵ</li>
-							<li>ڕێکخستنی فرۆشگا / ڕێستۆرانت</li>
-							<li>ڕاپۆرت (٢٤ کاتژمێر / ٣٠ ڕۆژ)</li>
-							<li>ئامار و نامەی بەکۆمەڵ</li>
-							<li>پاڵپشتی تەکنیکی ٢٤/٧</li>
-							<li>نوێکردنەوەی زیرەکی بەردەوام</li>
-						</ul>
-					</div>
+--- HTML ---
+<div class="flex items-center gap-4 md:hidden"><button class="p-2 text-gold"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg></button></div>
 
-					<div class="plan featured">
-						<div class="plan-tag">پلانی ساڵانە</div>
-						<div class="plan-name">باقی ساڵانە</div>
-						<div class="plan-price">$14,999</div>
-						<div class="plan-period">ساڵانە</div>
-						<ul class="plan-list">
-							<li>وەڵامی نامەی بێسنوور</li>
-							<li>یەکخستنی تەواو لەگەڵ زیرەکی دەستکرد</li>
-							<li>وەڵامی خۆکاری زیرەک</li>
-							<li>هەناردەکردنی داواکاری بۆ Excel</li>
-							<li>ئاگادارکردنەوەی دەستبەجێی داواکاری</li>
-							<li>بەستەری هەڵسەنگاندنی نەخشەی گووگڵ</li>
-							<li>ڕێکخستنی فرۆشگا / ڕێستۆرانت</li>
-							<li>ڕاپۆرت (٢٤ کاتژمێر / ٣٠ ڕۆژ)</li>
-							<li>ئامار و نامەی بەکۆمەڵ</li>
-							<li>پاڵپشتی تەکنیکی بە ئەولەویەت ٢٤/٧</li>
-							<li>بەڕێوەبەری هەژماری تایبەت</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</section>
+--- Computed Styles Tree ---
 
-		<section class="section">
-			<div class="container">
-				<h2 class="section-title">خاوەنی پڕۆژە</h2>
-				<p class="section-sub">زانیاری پەیوەندی و خاوەنی سیستەم</p>
-				<div class="owner-box">
-					<img src="profile.png" alt="وێنەی خاوەنی پڕۆژە" class="owner-img" />
-					<div class="owner-role">خاوەنی پڕۆژەی ئەوتۆمەیشنی واتسئەپ</div>
-					<div class="owner-email">Razhan.shams@gmail.com</div>
-				</div>
-			</div>
-		</section>
+div.flex.items-center.gap-4.md:hidden  (0, 0, 48×48)
+  display: flex
+  position: static
+  flexDirection: row
+  alignItems: center
+  textAlign: start
+  verticalAlign: baseline
+  width: 47.9943px
+  height: 47.9943px
+  borderColor: rgb(229, 231, 235)
+  backgroundColor: rgba(0, 0, 0, 0)
+  color: rgb(255, 255, 255)
+  fontSize: 16px
+  fontFamily: "IBM Plex Sans Arabic", sans-serif
+  fontWeight: 400
+  lineHeight: 24px
+  opacity: 1
+  overflow: visible
+  boxSizing: border-box
+  gap: 16px
+  placeItems: center normal
+  borderStyle: solid
+  borderTopColor: rgb(229, 231, 235)
+  borderRightColor: rgb(229, 231, 235)
+  borderBottomColor: rgb(229, 231, 235)
+  borderLeftColor: rgb(229, 231, 235)
 
-		<section class="section">
-			<div class="container">
-				<h2 class="section-title">پەیوەندی خێرا</h2>
-				<p class="section-sub">پرسیارەکەت بنووسە و زانیارییەکانت تۆمار بکە</p>
-				<div class="contact-box">
-					<form id="quickForm">
-						<div class="field">
-							<label for="senderName">ناو</label>
-							<input type="text" id="senderName" placeholder="ناوەکەت بنووسە" required />
-						</div>
-						<div class="field">
-							<label for="senderMsg">نامە</label>
-							<textarea id="senderMsg" rows="4" placeholder="پرسیار یان داواکارییەکەت بنووسە" required></textarea>
-						</div>
-						<button type="submit" class="btn">تۆمارکردنی نامە</button>
-						<div class="status-msg" id="formStatus"></div>
-					</form>
-				</div>
-			</div>
-		</section>
-	</main>
+  button.p-2.text-gold  (0, 0, 48×48)
+    display: block
+    position: static
+    flexDirection: row
+    textAlign: center
+    verticalAlign: baseline
+    width: 47.9943px
+    height: 47.9943px
+    padding: 8px
+    paddingTop: 8px
+    paddingRight: 8px
+    paddingBottom: 8px
+    paddingLeft: 8px
+    borderColor: rgb(229, 231, 235)
+    backgroundColor: rgba(0, 0, 0, 0)
+    color: rgb(37, 211, 102)
+    fontSize: 16px
+    fontFamily: "IBM Plex Sans Arabic", sans-serif
+    fontWeight: 400
+    lineHeight: 24px
+    opacity: 1
+    overflow: visible
+    boxSizing: border-box
+    borderStyle: solid
+    borderTopColor: rgb(229, 231, 235)
+    borderRightColor: rgb(229, 231, 235)
+    borderBottomColor: rgb(229, 231, 235)
+    borderLeftColor: rgb(229, 231, 235)
 
-	<footer>
-		<div class="container">
-			© 2026 XWhatsAutoBot (الجيل الثالث) - هەموو مافەکان پارێزراون
-		</div>
-	</footer>
+    svg  (8, 8, 32×32)
+      display: block
+      position: static
+      flexDirection: row
+      textAlign: center
+      verticalAlign: middle
+      width: 31.9975px
+      height: 31.9975px
+      borderColor: rgb(229, 231, 235)
+      backgroundColor: rgba(0, 0, 0, 0)
+      color: rgb(37, 211, 102)
+      fontSize: 16px
+      fontFamily: "IBM Plex Sans Arabic", sans-serif
+      fontWeight: 400
+      lineHeight: 24px
+      opacity: 1
+      overflow: hidden
+      boxSizing: border-box
+      borderStyle: solid
+      borderTopColor: rgb(229, 231, 235)
+      borderRightColor: rgb(229, 231, 235)
+      borderBottomColor: rgb(229, 231, 235)
+      borderLeftColor: rgb(229, 231, 235)
 
-	<script>
-		(function () {
-			var scrollBtn = document.getElementById("scrollPlansBtn");
-			var plansTarget = document.getElementById("plansSection");
-			if (scrollBtn && plansTarget) {
-				scrollBtn.addEventListener("click", function () {
-					var startY = window.pageYOffset || document.documentElement.scrollTop || 0;
-					var targetY = plansTarget.getBoundingClientRect().top + startY - 12;
-					var diff = targetY - startY;
-					var duration = 450;
-					var start = null;
+      path  (13, 15, 21×0)
+        display: inline
+        position: static
+        flexDirection: row
+        textAlign: center
+        verticalAlign: baseline
+        borderColor: rgb(229, 231, 235)
+        backgroundColor: rgba(0, 0, 0, 0)
+        color: rgb(37, 211, 102)
+        fontSize: 16px
+        fontFamily: "IBM Plex Sans Arabic", sans-serif
+        fontWeight: 400
+        lineHeight: 24px
+        opacity: 1
+        overflow: visible
+        boxSizing: border-box
+        borderStyle: solid
+        borderTopColor: rgb(229, 231, 235)
+        borderRightColor: rgb(229, 231, 235)
+        borderBottomColor: rgb(229, 231, 235)
+        borderLeftColor: rgb(229, 231, 235)
 
-					function anim(ts) {
-						if (!start) start = ts;
-						var t = Math.min((ts - start) / duration, 1);
-						var ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-						window.scrollTo(0, startY + diff * ease);
-						if (t < 1) requestAnimationFrame(anim);
-					}
-					requestAnimationFrame(anim);
-				});
-			}
+      path  (13, 24, 21×0)
+        display: inline
+        position: static
+        flexDirection: row
+        textAlign: center
+        verticalAlign: baseline
+        borderColor: rgb(229, 231, 235)
+        backgroundColor: rgba(0, 0, 0, 0)
+        color: rgb(37, 211, 102)
+        fontSize: 16px
+        fontFamily: "IBM Plex Sans Arabic", sans-serif
+        fontWeight: 400
+        lineHeight: 24px
+        opacity: 1
+        overflow: visible
+        boxSizing: border-box
+        borderStyle: solid
+        borderTopColor: rgb(229, 231, 235)
+        borderRightColor: rgb(229, 231, 235)
+        borderBottomColor: rgb(229, 231, 235)
+        borderLeftColor: rgb(229, 231, 235)
 
-			var form = document.getElementById("quickForm");
-			var status = document.getElementById("formStatus");
-			if (form && status) {
-				form.addEventListener("submit", function (e) {
-					e.preventDefault();
-					status.textContent = "نامەکەت بە سەرکەوتوویی تۆمار کرا لەناو هەمان پەڕەدا.";
-					form.reset();
-				});
-			}
-		})();
-	</script>
+      path  (13, 33, 21×0)
+        display: inline
+        position: static
+        flexDirection: row
+        textAlign: center
+        verticalAlign: baseline
+        borderColor: rgb(229, 231, 235)
+        backgroundColor: rgba(0, 0, 0, 0)
+        color: rgb(37, 211, 102)
+        fontSize: 16px
+        fontFamily: "IBM Plex Sans Arabic", sans-serif
+        fontWeight: 400
+        lineHeight: 24px
+        opacity: 1
+        overflow: visible
+        boxSizing: border-box
+        borderStyle: solid
+        borderTopColor: rgb(229, 231, 235)
+        borderRightColor: rgb(229, 231, 235)
+        borderBottomColor: rgb(229, 231, 235)
+        borderLeftColor: rgb(229, 231, 235)
+=== Pluck Debug Dump ===
 
-</body>
-</html>
+--- HTML ---
+<div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold/10 border border-gold/20 text-gold text-sm font-bold mb-8 animate-shimmer bg-[length:200%_100%] bg-gradient-to-r from-transparent via-gold/10 to-transparent"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles w-4 h-4" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>أسرع بوت واتساب ذكي - 300 رسالة/دقيقة</div>
+
+--- Computed Styles Tree ---
+
+div.inline-flex.items-center.gap-2.px-5.py-2.rounded-full.bg-gold/10.border.border-gold/20.text-gold.text-sm.font-bold.mb-8.animate-shimmer.bg-[length:200%_100%].bg-gradient-to-r.from-transparent.via-gold/10.to-transparent  (0, 0, 298×38)
+  display: inline-flex
+  position: static
+  flexDirection: row
+  alignItems: center
+  textAlign: center
+  verticalAlign: baseline
+  width: 297.704px
+  height: 37.5654px
+  padding: 8px 20px
+  paddingTop: 8px
+  paddingRight: 20px
+  paddingBottom: 8px
+  paddingLeft: 20px
+  margin: 0px 0px 32px
+  marginBottom: 32px
+  borderWidth: 0.784314px
+  borderColor: rgba(37, 211, 102, 0.2)
+  borderRadius: 9999px
+  backgroundColor: rgba(37, 211, 102, 0.1)
+  color: rgb(37, 211, 102)
+  fontSize: 14px
+  fontFamily: "IBM Plex Sans Arabic", sans-serif
+  fontWeight: 700
+  lineHeight: 20px
+  opacity: 1
+  overflow: visible
+  boxSizing: border-box
+  gap: 8px
+  placeItems: center normal
+  backgroundImage: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(37, 211, 102, 0.1), rgba(0, 0, 0, 0))
+  borderStyle: solid
+  borderTopWidth: 0.784314px
+  borderRightWidth: 0.784314px
+  borderBottomWidth: 0.784314px
+  borderLeftWidth: 0.784314px
+  borderTopColor: rgba(37, 211, 102, 0.2)
+  borderRightColor: rgba(37, 211, 102, 0.2)
+  borderBottomColor: rgba(37, 211, 102, 0.2)
+  borderLeftColor: rgba(37, 211, 102, 0.2)
+  [text] "أسرع بوت واتساب ذكي - 300 رسالة/دقيقة"
+
+  svg  (261, 11, 16×16)
+    display: block
+    position: static
+    flexDirection: row
+    textAlign: center
+    verticalAlign: middle
+    width: 15.9967px
+    height: 15.9967px
+    borderColor: rgb(229, 231, 235)
+    backgroundColor: rgba(0, 0, 0, 0)
+    color: rgb(37, 211, 102)
+    fontSize: 14px
+    fontFamily: "IBM Plex Sans Arabic", sans-serif
+    fontWeight: 700
+    lineHeight: 20px
+    opacity: 1
+    overflow: hidden
+    boxSizing: border-box
+    borderStyle: solid
+    borderTopColor: rgb(229, 231, 235)
+    borderRightColor: rgb(229, 231, 235)
+    borderBottomColor: rgb(229, 231, 235)
+    borderLeftColor: rgb(229, 231, 235)
+
+    path  (262, 12, 13×13)
+      display: inline
+      position: static
+      flexDirection: row
+      textAlign: center
+      verticalAlign: baseline
+      borderColor: rgb(229, 231, 235)
+      backgroundColor: rgba(0, 0, 0, 0)
+      color: rgb(37, 211, 102)
+      fontSize: 14px
+      fontFamily: "IBM Plex Sans Arabic", sans-serif
+      fontWeight: 700
+      lineHeight: 20px
+      opacity: 1
+      overflow: visible
+      boxSizing: border-box
+      borderStyle: solid
+      borderTopColor: rgb(229, 231, 235)
+      borderRightColor: rgb(229, 231, 235)
+      borderBottomColor: rgb(229, 231, 235)
+      borderLeftColor: rgb(229, 231, 235)
+
+    path  (274, 12, 0×3)
+      display: inline
+      position: static
+      flexDirection: row
+      textAlign: center
+      verticalAlign: baseline
+      borderColor: rgb(229, 231, 235)
+      backgroundColor: rgba(0, 0, 0, 0)
+      color: rgb(37, 211, 102)
+      fontSize: 14px
+      fontFamily: "IBM Plex Sans Arabic", sans-serif
+      fontWeight: 700
+      lineHeight: 20px
+      opacity: 1
+      overflow: visible
+      boxSizing: border-box
+      borderStyle: solid
+      borderTopColor: rgb(229, 231, 235)
+      borderRightColor: rgb(229, 231, 235)
+      borderBottomColor: rgb(229, 231, 235)
+      borderLeftColor: rgb(229, 231, 235)
+
+    path  (273, 13, 3×0)
+      display: inline
+      position: static
+      flexDirection: row
+      textAlign: center
+      verticalAlign: baseline
+      borderColor: rgb(229, 231, 235)
+      backgroundColor: rgba(0, 0, 0, 0)
+      color: rgb(37, 211, 102)
+      fontSize: 14px
+      fontFamily: "IBM Plex Sans Arabic", sans-serif
+      fontWeight: 700
+      lineHeight: 20px
+      opacity: 1
+      overflow: visible
+      boxSizing: border-box
+      borderStyle: solid
+      borderTopColor: rgb(229, 231, 235)
+      borderRightColor: rgb(229, 231, 235)
+      borderBottomColor: rgb(229, 231, 235)
+      borderLeftColor: rgb(229, 231, 235)
+
+    circle  (262, 23, 3×3)
+      display: inline
+      position: static
+      flexDirection: row
+      textAlign: center
+      verticalAlign: baseline
+      borderColor: rgb(229, 231, 235)
+      backgroundColor: rgba(0, 0, 0, 0)
+      color: rgb(37, 211, 102)
+      fontSize: 14px
+      fontFamily: "IBM Plex Sans Arabic", sans-serif
+      fontWeight: 700
+      lineHeight: 20px
+      opacity: 1
+      overflow: visible
+      boxSizing: border-box
+      borderStyle: solid
+      borderTopColor: rgb(229, 231, 235)
+      borderRightColor: rgb(229, 231, 235)
+      borderBottomColor: rgb(229, 231, 235)
+      borderLeftColor: rgb(229, 231, 235)
